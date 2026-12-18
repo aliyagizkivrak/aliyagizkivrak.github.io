@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Istanble · İstanbul'un günlük ulaşım bulmacaları</title>
+<meta name="description" content="Rotadle ve Durdurak: her gün yeni bir İstanbul ulaşım bulmacası.">
+<meta name="theme-color" content="#0A0A0B">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<style>
+/* Fonts come from the Durdurak folder on the same site (SIL OFL 1.1). */
+@font-face{font-family:'Barlow Condensed';font-weight:700;font-display:swap;src:url(/durdurak/fonts/barlow-condensed-latin-ext-700-normal.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+1E00-1E9F}
+@font-face{font-family:'Barlow Condensed';font-weight:700;font-display:swap;src:url(/durdurak/fonts/barlow-condensed-latin-700-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+2000-206F}
+@font-face{font-family:'Barlow Condensed';font-weight:600;font-display:swap;src:url(/durdurak/fonts/barlow-condensed-latin-ext-600-normal.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+1E00-1E9F}
+@font-face{font-family:'Barlow Condensed';font-weight:600;font-display:swap;src:url(/durdurak/fonts/barlow-condensed-latin-600-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+2000-206F}
+@font-face{font-family:'JetBrains Mono';font-weight:700;font-display:swap;src:url(/durdurak/fonts/jetbrains-mono-latin-ext-700-normal.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+1E00-1E9F}
+@font-face{font-family:'JetBrains Mono';font-weight:700;font-display:swap;src:url(/durdurak/fonts/jetbrains-mono-latin-700-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+2000-206F}
+:root{--bg:#0A0A0B;--board:#111214;--line:#26272B;--tile:#1C1D20;--amber:#F2A93B;--text:#ECE7DA;--muted:#A29D90;--cond:'Barlow Condensed','Arial Narrow',sans-serif;--mono:'JetBrains Mono',ui-monospace,Menlo,monospace}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;min-height:100dvh;background:var(--bg);color:var(--text);font-family:var(--mono);display:flex;justify-content:center}
+.wrap{width:100%;max-width:560px;padding:40px 18px 28px;display:flex;flex-direction:column;gap:28px}
+.cap{font-family:var(--cond);font-weight:700;text-transform:uppercase;letter-spacing:.08em}
+h1{margin:0;font-size:44px;line-height:1;color:var(--amber)}
+h1 b{color:var(--text)}
+.sub{margin:8px 0 0;font-family:var(--cond);font-weight:600;font-size:18px;letter-spacing:.02em;color:var(--muted)}
+.games{display:flex;flex-direction:column;gap:12px}
+a.game{position:relative;display:flex;flex-direction:column;gap:12px;padding:18px 18px 16px;background:var(--board);border:1px solid var(--line);border-radius:6px;color:inherit;text-decoration:none;overflow:hidden}
+a.game:hover{border-color:var(--amber)}
+a.game:focus-visible{outline:2px solid var(--amber);outline-offset:3px}
+.row{display:flex;align-items:baseline;justify-content:space-between;gap:12px}
+.name{font-size:30px;line-height:1}
+.go{font-size:13px;color:var(--amber);white-space:nowrap}
+.desc{margin:0;font-family:var(--cond);font-weight:600;font-size:17px;letter-spacing:.02em;line-height:1.35;color:var(--muted)}
+.strip{height:22px;position:relative}
+.strip i{position:absolute;top:9px;left:4px;right:4px;height:3px;border-radius:2px;background:#2A2B2F}
+.strip b{position:absolute;top:4px;width:13px;height:13px;border-radius:50%;background:#36E06A;box-shadow:0 0 0 2px #0F3A1E,0 0 8px rgba(54,224,106,.6)}
+.strip b.end{width:17px;height:17px;top:2px;background:var(--board);border:3px solid var(--amber);box-shadow:0 0 8px rgba(242,169,59,.5)}
+footer{margin-top:auto;font-size:11px;color:#6B6860;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1 class="cap">Istan<b>ble</b></h1>
+    <p class="sub">İstanbul'un günlük ulaşım bulmacaları. Her gece yarısı yenileri gelir.</p>
+  </header>
+  <nav class="games" aria-label="Oyunlar">
+    <a class="game" href="/rotadle/">
+      <div class="row"><span class="cap name">Rotadle</span><span class="cap go">Oyna →</span></div>
+      <div class="strip" aria-hidden="true"><i></i><b style="left:4px"></b><b style="left:32%"></b><b style="left:64%"></b><b class="end" style="right:2px"></b></div>
+      <p class="desc">İki durak arasındaki en hızlı rotayı hat hat kur. Her gün beş tur.</p>
+    </a>
+    <a class="game" href="/durdurak/">
+      <div class="row"><span class="cap name">Durdurak</span><span class="cap go">Oyna →</span></div>
+      <div class="strip" aria-hidden="true"><i></i><b style="left:4px"></b><b style="left:20%"></b><b style="left:40%"></b><b class="end" style="left:58%"></b></div>
+      <p class="desc">Günün gizemli durağını bul. Kartında 6 biniş var; en az aktarmayla ulaş.</p>
+    </a>
+  </nav>
+  <footer><span>istanble.net</span><span>Veri: OpenStreetMap katkıcıları, İBB Açık Veri</span></footer>
+</div>
+</body>
+</html>
